@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prompt Writer – 2 Đề Bài + Sao Chép</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --fg:#0f172a;
+      --muted:#64748b;
+      --card:#f8fafc;
+      --line:#e2e8f0;
+      --accent:#2563eb;
+      --accent-2:#1d4ed8;
+      --radius:16px;
+      --shadow:0 8px 24px rgba(15,23,42,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif}
+    .wrap{max-width:1100px;margin-inline:auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:conic-gradient(from 180deg,#eff6ff,#dbeafe,#bfdbfe,#eff6ff)}
+    h1{font-size:clamp(22px,2.6vw,32px);margin:0}
+
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+    .card h2{font-size:18px;margin:0}
+    .meta{color:var(--muted);font-size:12px;margin-bottom:8px}
+
+    .btn{appearance:none;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:12px;padding:12px 18px;font-weight:600;cursor:pointer;transition:transform .03s ease,background .15s ease,border-color .15s ease;font-size:15px}
+    .btn:hover{background:var(--accent-2);border-color:var(--accent-2)}
+    .btn:active{transform:translateY(1px)}
+    .btn-outline{background:#fff;color:var(--accent);border-color:var(--accent)}
+    .btn-outline:hover{background:#eef2ff}
+
+    .copy-pair{display:flex;gap:12px;justify-content:center;margin-top:12px}
+    .copy-pair .btn{flex:1;max-width:180px;text-align:center}
+
+    textarea{width:100%;flex:1;border:1px solid var(--line);border-radius:12px;padding:16px;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;background:#fff;resize:vertical}
+
+    .toast{position:fixed;inset:auto 16px 16px auto;background:#0f172a;color:#fff;padding:10px 12px;border-radius:10px;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease}
+    .toast.show{opacity:1;transform:translateY(0)}
+
+    .view-switch{display:flex;gap:8px;align-items:center}
+    .viewport{border:1px dashed var(--line);border-radius:18px;padding:16px}
+    .credit{margin-top:16px;text-align:center;color:var(--muted);font-size:12px}
+    .info-btn{margin-left:8px;border:none;background:#1877f2;color:#fff;padding:8px 12px;border-radius:8px;font-size:14px;cursor:pointer;transition:background .2s;display:flex;align-items:center;gap:6px}
+    .info-btn:hover{background:#145dbf}
+    .info-btn svg{width:16px;height:16px;fill:#fff}
+
+    .note{margin-top:24px;padding:16px;border:1px dashed var(--line);border-radius:12px;background:#f9fafb;font-size:14px;color:var(--fg)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">✨</div>
+        <div>
+          <h1>Prompt Writer</h1>
+        </div>
+      </div>
+      <div class="view-switch">
+        <a href="https://www.facebook.com/share/1JJEHwa4KU/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+          <button class="info-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.675 0h-21.35C.597 0 0 .597 0 1.326v21.348C0 23.403.597 24 1.326 24h11.495v-9.294H9.691v-3.622h3.13V8.413c0-3.1 1.893-4.788 4.658-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.796.716-1.796 1.765v2.316h3.587l-.467 3.622h-3.12V24h6.116C23.403 24 24 23.403 24 22.674V1.326C24 .597 23.403 0 22.675 0z"/></svg>
+            Facebook
+          </button>
+        </a>
+      </div>
+    </header>
+
+    <div id="viewport" class="viewport">
+      <section class="grid">
+        <article class="card">
+          <div>
+            <h2>Prompt 1 · My favourite kind of music – pop</h2>
+            <div class="meta">Mức độ: A2–B1 · Dùng connectors/phrases liên quan đến chủ đề âm nhạc</div>
+            <textarea id="t1" spellcheck="false">Write two paragraphs of about 100 words about "My favourite kind of music – pop".
+Use connectors, useful words, and phrases or sentence structures related to the topic music (level A2–B1).
+The paragraphs should include:
+- a topic sentence,
+- your favourite song/band/singer,
+- when you listen to music,
+- your feelings,
+- the reasons you like it, and
+- a concluding sentence.</textarea>
+          </div>
+          <div class="copy-pair">
+            <button class="btn" data-copy="t1" data-mode="pc">Sao chép (PC)</button>
+            <button class="btn btn-outline" data-copy="t1" data-mode="mobile">Sao chép (Mobile)</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <h2>Prompt 2 · The division of doing the housework in my family</h2>
+            <div class="meta">Mức độ: A2–B1 · Dùng các từ/nhóm từ gợi ý: appreciate, benefit, character, cheer up, life skill, manage, raise, respect, success, support, value, washing-up…</div>
+            <textarea id="t2" spellcheck="false">Write two paragraphs of about 140 words about the division of doing the housework in my family.
+Use connectors, useful words, and phrases or structures such as: appreciate, benefit, character, cheer up, life skill, manage, raise, respect, success, support, value, washing-up, and so on. (Level A2–B1)
+Each paragraph should include a topic sentence, supporting ideas with clear connections, and detailed explanations.</textarea>
+          </div>
+          <div class="copy-pair">
+            <button class="btn" data-copy="t2" data-mode="pc">Sao chép (PC)</button>
+            <button class="btn btn-outline" data-copy="t2" data-mode="mobile">Sao chép (Mobile)</button>
+          </div>
+        </article>
+      </section>
+      <div class="note">
+        <strong>Hướng dẫn sử dụng:</strong>
+        <ul>
+          <li>Bấm nút <b>Sao chép (PC)</b> hoặc <b>Sao chép (Mobile)</b> để sao chép prompt tương ứng.</li>
+          <li>Dán (Ctrl + V) vào khung chat của <b>ChatGPT</b> hoặc <b>AI khuyên dùng</b> để tối ưu việc viết đoạn văn.</li>
+          <li>Có thể chỉnh sửa prompt trước khi sao chép nếu cần.</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer class="credit">Create by Ms.Dung · Customize again by Ntd.shin2k10</footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="assertive">Đã sao chép!</div>
+
+  <script>
+    const toast=document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg){
+      toast.textContent=msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer=setTimeout(()=>toast.classList.remove('show'),1500);
+    }
+
+    async function copyPC(text){await navigator.clipboard.writeText(text);}
+    function copyMobile(text){const el=document.createElement('textarea');el.value=text;el.setAttribute('readonly','');el.style.position='absolute';el.style.left='-9999px';document.body.appendChild(el);el.select();el.setSelectionRange(0,el.value.length);const ok=document.execCommand('copy');document.body.removeChild(el);if(!ok)throw new Error('Copy failed');}
+
+    document.querySelectorAll('[data-copy]').forEach(btn=>{
+      btn.addEventListener('click',async()=>{
+        const id=btn.getAttribute('data-copy');
+        const mode=btn.getAttribute('data-mode');
+        const ta=document.getElementById(id);
+        const text=ta.value;
+        try{
+          if(mode==='pc'&&navigator.clipboard){await copyPC(text);}else{await copyMobile(text);}showToast('Đã sao chép vào bộ nhớ tạm');
+        }catch(err){console.error(err);showToast('Không thể sao chép. Vui lòng thử lại.');}
+      });
+    });
+  </script>
+</body>
+</html>
